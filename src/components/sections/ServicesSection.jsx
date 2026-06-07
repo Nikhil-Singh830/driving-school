@@ -37,7 +37,7 @@ export default function ServicesSection({ limit }) {
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 {s.badge && (
-                  <div className="absolute top-4 left-4 bg-indigo-600 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-md">
+                  <div className="absolute top-4 left-4 bg-orange-500 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-md">
                     {s.badge}
                   </div>
                 )}
@@ -48,7 +48,7 @@ export default function ServicesSection({ limit }) {
                 <Link
                   href="/contact"
                   id={`service-enquire-${idx}`}
-                  className="text-indigo-600 font-bold text-sm hover:text-indigo-700 flex items-center gap-1 group/link transition-colors"
+                  className="text-orange-500 font-bold text-sm hover:text-orange-650 flex items-center gap-1 group/link transition-colors cursor-pointer"
                 >
                   Enquire Now
                   <span className="group-hover/link:translate-x-1.5 transition-transform inline-block">→</span>

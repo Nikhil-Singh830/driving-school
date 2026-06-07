@@ -4,9 +4,9 @@ import TestimonialsSection from "@/components/sections/TestimonialsSection";
 import CTABanner from "@/components/sections/CTABanner";
 
 export const metadata = {
-  title: "About Us | Kanha Driving School Jaipur",
+  title: "About Us | Kanha Driving School Sanganer Jaipur",
   description:
-    "Learn about Kanha Driving School — Jaipur's most trusted driving academy since 2011. Meet our certified trainers and discover our commitment to safety.",
+    "Learn about Kanha Driving School — Sanganer, Jaipur's most trusted driving academy since 2011. Meet our certified trainers and discover our commitment to safety.",
 };
 
 function PageHero() {
@@ -14,7 +14,7 @@ function PageHero() {
     <div className="pt-28 pb-16 bg-slate-950 text-white text-center relative overflow-hidden">
       {/* Premium indigo pattern overlay */}
       <div className="absolute inset-0 opacity-15 animate-pulse"
-        style={{ backgroundImage: `radial-gradient(circle, #4f46e5 1px, transparent 1px)`, backgroundSize: "40px 40px" }}
+        style={{ backgroundImage: `radial-gradient(circle, #093A6B 1px, transparent 1px)`, backgroundSize: "40px 40px" }}
       />
       <div className="relative z-10 max-w-3xl mx-auto px-4">
         <div className="inline-flex items-center gap-2 text-indigo-400 font-bold text-sm uppercase tracking-wider mb-4">
@@ -24,7 +24,7 @@ function PageHero() {
         </div>
         <h1 className="font-display text-5xl lg:text-6xl font-black mb-4">About Kanha</h1>
         <p className="text-slate-400 text-lg max-w-xl mx-auto">
-          Over 15 years of transforming nervous beginners into safe, responsible drivers across Jaipur.
+          Over 15 years of transforming nervous beginners into safe, responsible drivers across Sanganer & Jaipur.
         </p>
       </div>
     </div>

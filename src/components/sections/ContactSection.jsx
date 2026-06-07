@@ -1,178 +1,221 @@
 "use client";
-import { useState } from "react";
-import { FaMapMarkerAlt, FaPhoneAlt, FaEnvelope, FaClock, FaCheckCircle, FaWhatsapp, FaArrowRight } from "react-icons/fa";
+
+import {
+  FaMapMarkerAlt,
+  FaPhoneAlt,
+  FaEnvelope,
+  FaClock,
+  FaWhatsapp,
+  FaArrowRight,
+} from "react-icons/fa";
 import { siteConfig } from "@/lib/data";
 
+const contactCards = [
+  {
+    icon: <FaMapMarkerAlt className="text-lg" />,
+    label: "Visit Us",
+    accent: "from-[#093A6B] to-[#0d5299]",
+    content: (
+      <p className="text-slate-500 text-sm leading-relaxed">
+        Plot No. 14, Riddhi Siddhi Nagar,
+        <br />
+        Near Muhana Mandi Gate No. 1,
+        <br />
+        Sanganer, Jaipur – 302029
+      </p>
+    ),
+  },
+  {
+    icon: <FaPhoneAlt className="text-lg" />,
+    label: "Call Us",
+    accent: "from-[#093A6B] to-[#0d5299]",
+    content: (
+      <div className="flex flex-col gap-2">
+        <a
+          href="tel:8306630317"
+          className="group inline-flex items-center gap-2 text-sm font-semibold text-slate-700 hover:text-[#F07206] transition-colors"
+        >
+          <span>+91 83066 30317</span>
+          <FaArrowRight className="text-xs opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
+        </a>
+        <a
+          href="tel:9516667030"
+          className="group inline-flex items-center gap-2 text-sm font-semibold text-slate-700 hover:text-[#F07206] transition-colors"
+        >
+          <span>+91 95166 67030</span>
+          <FaArrowRight className="text-xs opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
+        </a>
+      </div>
+    ),
+  },
+  {
+    icon: <FaEnvelope className="text-lg" />,
+    label: "Email Us",
+    accent: "from-[#093A6B] to-[#0d5299]",
+    content: (
+      <a
+        href={`mailto:${siteConfig.email}`}
+        className="group inline-flex items-center gap-2 text-sm font-semibold text-slate-700 hover:text-[#F07206] transition-colors break-all"
+      >
+        <span>{siteConfig.email}</span>
+        <FaArrowRight className="flex-shrink-0 text-xs opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
+      </a>
+    ),
+  },
+  {
+    icon: <FaClock className="text-lg" />,
+    label: "Working Hours",
+    accent: "from-[#093A6B] to-[#0d5299]",
+    content: (
+      <div className="flex flex-col gap-1">
+        <p className="text-sm font-semibold text-slate-700">Mon – Sat</p>
+        <p className="text-sm text-slate-500">7:00 AM – 7:00 PM</p>
+        <span className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-emerald-600 bg-emerald-50 border border-emerald-100 px-2.5 py-1 rounded-full w-fit">
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+          Open Now
+        </span>
+      </div>
+    ),
+  },
+];
+
 export default function ContactSection() {
-  const [submitted, setSubmitted] = useState(false);
-  const [form, setForm] = useState({ name: "", phone: "", email: "", course: "", message: "" });
-
-  function handleChange(e) {
-    setForm({ ...form, [e.target.name]: e.target.value });
-  }
-
-  function handleSubmit(e) {
-    e.preventDefault();
-    setSubmitted(true);
-  }
-
   return (
-    <section id="contact" className="py-20 lg:py-28 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 text-indigo-600 font-bold text-sm uppercase tracking-wider mb-4">
-            <span className="w-8 h-0.5 bg-indigo-600 inline-block" />
-            Contact Us
-            <span className="w-8 h-0.5 bg-indigo-600 inline-block" />
-          </div>
-          <h2 className="font-display text-4xl lg:text-5xl font-bold text-slate-900 mb-4">
-            Ready to Get Started?
-          </h2>
-          <p className="text-slate-600 text-lg">Fill in the form below or reach us directly. We respond within 2 hours.</p>
-        </div>
+    <section
+      id="contact"
+      className="relative py-20 bg-[#f8f9fb] overflow-hidden"
+    >
+      {/* Decorative background shapes */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -top-32 -left-32 w-[480px] h-[480px] rounded-full bg-[#093A6B]/5 blur-3xl"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -bottom-24 -right-24 w-[360px] h-[360px] rounded-full bg-[#F07206]/10 blur-3xl"
+      />
 
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-10">
-          {/* Contact Info */}
-          <div className="lg:col-span-2 space-y-6">
-            {[
-              { icon: <FaMapMarkerAlt />, label: "Visit Us", value: siteConfig.address },
-              { icon: <FaPhoneAlt />, label: "Call Us", value: siteConfig.phone, href: `tel:${siteConfig.phone}` },
-              { icon: <FaEnvelope />, label: "Email Us", value: siteConfig.email, href: `mailto:${siteConfig.email}` },
-              { icon: <FaClock />, label: "Working Hours", value: "Mon – Sat: 7:00 AM – 7:00 PM\nSun: 8:00 AM – 1:00 PM" },
-            ].map((item, idx) => (
-              <div key={item.label} id={`contact-info-card-${idx}`} className="flex items-start gap-4 p-5 rounded-2xl border border-slate-100 bg-slate-50 hover:border-indigo-200 transition-colors">
-                <div className="w-11 h-11 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center text-lg flex-shrink-0">
-                  {item.icon}
+      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* ── Header ── */}
+        {/* <div className="text-center mb-14 lg:mb-20">
+          <div className="inline-flex items-center gap-2 mb-5">
+            <span className="h-px w-10 bg-[#F07206]" />
+            <span className="text-[#F07206] text-xs font-bold tracking-[0.2em] uppercase">
+              Get In Touch
+            </span>
+            <span className="h-px w-10 bg-[#F07206]" />
+          </div>
+
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#093A6B] leading-tight mb-4">
+            Contact{" "}
+            <span className="relative inline-block">
+              Kanha Driving School
+              <svg
+                aria-hidden
+                className="absolute -bottom-1 left-0 w-full"
+                viewBox="0 0 300 8"
+                preserveAspectRatio="none"
+              >
+                <path
+                  d="M0 6 Q75 0 150 4 Q225 8 300 2"
+                  stroke="#F07206"
+                  strokeWidth="3"
+                  fill="none"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </span>
+          </h2>
+
+          <p className="text-slate-500 text-base sm:text-lg max-w-xl mx-auto leading-relaxed mt-4">
+            Call us, WhatsApp us, or visit our driving school for course details,
+            pricing, and enrollment assistance.
+          </p>
+        </div> */}
+
+        {/* ── Two-column layout: Cards + Map ── */}
+        <div className="grid lg:grid-cols-2 gap-8 xl:gap-12 items-start">
+
+          {/* Left: Contact Cards */}
+          <div className="grid sm:grid-cols-2 gap-4">
+            {contactCards.map(({ icon, label, content }) => (
+              <div
+                key={label}
+                className="group relative bg-white rounded-2xl border border-slate-100 p-5 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200"
+              >
+                {/* Accent bar */}
+                {/* <span className="absolute top-0 left-6 right-6 h-[3px] rounded-b-full bg-gradient-to-r from-[#093A6B] to-[#F07206] opacity-0 group-hover:opacity-100 transition-opacity duration-300" /> */}
+
+                {/* Icon */}
+                <div className="w-10 h-10 rounded-xl bg-[#093A6B] text-white flex items-center justify-center mb-4 shadow-md shadow-[#093A6B]/20">
+                  {icon}
                 </div>
-                <div>
-                  <div className="text-xs text-slate-400 font-bold uppercase tracking-wider mb-1">{item.label}</div>
-                  {item.href ? (
-                    <a href={item.href} className="text-slate-800 font-semibold hover:text-indigo-600 transition-colors text-sm">{item.value}</a>
-                  ) : (
-                    <p className="text-slate-800 font-semibold text-sm whitespace-pre-line">{item.value}</p>
-                  )}
-                </div>
+
+                {/* Label */}
+                <p className="text-[10px] font-bold uppercase tracking-widest text-[#F07206] mb-1">
+                  {label}
+                </p>
+
+                {/* Content */}
+                {content}
               </div>
             ))}
 
             {/* WhatsApp CTA */}
             <a
-              href={`https://wa.me/${siteConfig.whatsapp}?text=Hi! I want to enroll at Kanha Driving School.`}
+              href="https://wa.me/918306633017"
               target="_blank"
               rel="noopener noreferrer"
-              id="contact-whatsapp-chat"
-              className="flex items-center justify-center gap-3 bg-green-500 hover:bg-green-600 text-white font-bold py-4 rounded-2xl transition-all duration-300 hover:-translate-y-0.5 shadow-lg shadow-green-500/20"
+              className="sm:col-span-2 group flex items-center justify-between gap-3 bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600 text-white font-bold py-4 px-6 rounded-2xl transition-all duration-200 shadow-lg shadow-green-500/25 hover:shadow-green-500/40 hover:-translate-y-0.5"
             >
-              <FaWhatsapp className="text-xl" />
-              Chat on WhatsApp
+              <div className="flex items-center gap-3">
+                <span className="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center flex-shrink-0">
+                  <FaWhatsapp className="text-xl" />
+                </span>
+                <div className="text-left">
+                  <p className="text-sm font-black">Chat on WhatsApp</p>
+                  <p className="text-xs text-green-100 font-normal">
+                    Quick replies · Usually within minutes
+                  </p>
+                </div>
+              </div>
+              <FaArrowRight className="text-sm opacity-70 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
             </a>
           </div>
 
-          {/* Form */}
-          <div className="lg:col-span-3 bg-slate-50 rounded-3xl p-8 border border-slate-100">
-            {submitted ? (
-              <div className="flex flex-col items-center justify-center h-full py-16 text-center animate-fade-in">
-                <FaCheckCircle className="text-5xl text-indigo-600 mb-4 animate-bounce" />
-                <h3 className="font-display text-2xl font-bold text-slate-900 mb-2">Message Received!</h3>
-                <p className="text-slate-600 text-sm">Thanks {form.name}! We will contact you on {form.phone} within 2 hours.</p>
+          {/* Right: Map */}
+          <div className="flex flex-col gap-4">
+            {/* Map frame */}
+            <div className="relative rounded-2xl overflow-hidden border border-slate-200 shadow-lg h-72 sm:h-80 lg:h-full lg:min-h-[440px]">
+              {/* Corner badge */}
+              <div className="absolute top-3 left-3 z-10 bg-white text-[#093A6B] text-xs font-bold px-3 py-1.5 rounded-lg shadow-md flex items-center gap-1.5">
+                <FaMapMarkerAlt className="text-[#F07206]" />
+                Kanha Driving School
               </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-5">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <div>
-                    <label htmlFor="name-input" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Full Name *</label>
-                    <input
-                      id="name-input"
-                      name="name"
-                      required
-                      value={form.name}
-                      onChange={handleChange}
-                      placeholder="Your name"
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition"
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="phone-input" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Phone Number *</label>
-                    <input
-                      id="phone-input"
-                      name="phone"
-                      required
-                      type="tel"
-                      value={form.phone}
-                      onChange={handleChange}
-                      placeholder="+91 XXXXX XXXXX"
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition"
-                    />
-                  </div>
-                </div>
-                <div>
-                  <label htmlFor="email-input" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Email Address</label>
-                  <input
-                    id="email-input"
-                    name="email"
-                    type="email"
-                    value={form.email}
-                    onChange={handleChange}
-                    placeholder="you@email.com"
-                    className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="course-select" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Interested In</label>
-                  <select
-                    id="course-select"
-                    name="course"
-                    value={form.course}
-                    onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition"
-                  >
-                    <option value="">Select a course...</option>
-                    <option>Starter Pack (₹2,999)</option>
-                    <option>Elite Program (₹5,499)</option>
-                    <option>Premium Mastery (₹8,999)</option>
-                    <option>Two-Wheeler Training</option>
-                    <option>Refresher Course</option>
-                    <option>Just enquiring</option>
-                  </select>
-                </div>
-                <div>
-                  <label htmlFor="message-textarea" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Message</label>
-                  <textarea
-                    id="message-textarea"
-                    name="message"
-                    rows={4}
-                    value={form.message}
-                    onChange={handleChange}
-                    placeholder="Any questions or preferred schedule..."
-                    className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition resize-none"
-                  />
-                </div>
-                <button
-                  type="submit"
-                  id="contact-form-submit"
-                  className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 rounded-xl transition-all duration-300 hover:-translate-y-0.5 shadow-lg shadow-indigo-650/15 text-sm flex items-center justify-center gap-2 cursor-pointer"
-                >
-                  Send Enquiry <FaArrowRight className="text-xs" />
-                </button>
-                <p className="text-xs text-slate-400 text-center">We never share your info. Expect an expert callback within 2 hours.</p>
-              </form>
-            )}
-          </div>
-        </div>
 
-        {/* Map */}
-        <div id="contact-map-container" className="mt-12 rounded-3xl overflow-hidden border border-slate-200 shadow-lg h-80 sm:h-96 relative">
-          <iframe
-            src={siteConfig.mapEmbedUrl}
-            width="100%"
-            height="100%"
-            style={{ border: 0 }}
-            allowFullScreen=""
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            title="Kanha Driving School Location Map"
-          />
+              <iframe
+                src={siteConfig.mapEmbedUrl}
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                loading="lazy"
+                allowFullScreen
+                title="Kanha Driving School Location on Google Maps"
+              />
+            </div>
+
+            {/* Direction hint */}
+            <a
+              href="https://maps.google.com/?q=Kanha+Driving+School+Jaipur"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center justify-center gap-2 border border-[#093A6B]/20 hover:border-[#093A6B] text-[#093A6B] text-sm font-semibold py-3 px-5 rounded-xl bg-white hover:bg-[#093A6B] hover:text-white transition-all duration-200 shadow-sm"
+            >
+              <FaMapMarkerAlt />
+              <span>Get Directions on Google Maps</span>
+              <FaArrowRight className="text-xs opacity-60 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
+            </a>
+          </div>
         </div>
       </div>
     </section>

@@ -9,6 +9,7 @@ import GallerySection from "@/components/sections/GallerySection";
 import TestimonialsSection from "@/components/sections/TestimonialsSection";
 import FAQSection from "@/components/sections/FAQSection";
 import CTABanner from "@/components/sections/CTABanner";
+import CoursesHero from "@/components/sections/CoursesHero";
 
 export const metadata = {
   title: "Kanha Driving School | Best Driving School in Jaipur",
@@ -24,9 +25,9 @@ export default function HomePage() {
       <WhyChooseUs />
       {/* <ProcessSection /> */}
       <ServicesSection limit={3} />
-      <CoursesSection />
+      <CoursesHero />
       {/* <InstructorsSection /> */}
-      <GallerySection limit={6} />
+      {/* <GallerySection limit={6} /> */}
       <TestimonialsSection />
       <FAQSection />
       <CTABanner />

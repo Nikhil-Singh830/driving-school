@@ -21,7 +21,7 @@ export default function StickyButtons() {
         href={`tel:${siteConfig.phone}`}
         aria-label="Call us"
         id="sticky-call"
-        className="w-14 h-14 rounded-full bg-indigo-600 hover:bg-indigo-700 flex items-center justify-center shadow-lg shadow-indigo-600/40 text-white transition-all duration-300 hover:scale-110 active:scale-95"
+        className="w-14 h-14 rounded-full bg-orange-500 hover:bg-orange-600 flex items-center justify-center shadow-lg shadow-orange-500/40 text-white transition-all duration-300 hover:scale-110 active:scale-95"
       >
         <FaPhoneAlt className="w-5 h-5 animate-pulse" />
       </a>

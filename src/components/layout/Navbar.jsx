@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { FaPhoneAlt } from "react-icons/fa";
 import { HiMenu, HiX } from "react-icons/hi";
 import { navLinks, siteConfig } from "@/lib/data";
+import Image from "next/image";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -23,23 +24,19 @@ export default function Navbar() {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? "bg-white shadow-md py-2" : "bg-white/95 backdrop-blur py-3"
+        scrolled ? "bg-white shadow-md py-2" : "bg-white/95 backdrop-blur py-2"
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2.5 group" id="navbar-logo">
-          <div className="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center text-white font-extrabold text-xl shadow-md group-hover:bg-indigo-700 transition-colors">
-            K
-          </div>
-          <div className="leading-tight">
-            <div className="font-display font-black text-slate-900 text-lg sm:text-xl tracking-tight leading-none group-hover:text-indigo-600 transition-colors">
-              Kanha
-            </div>
-            <div className="text-[10px] text-indigo-600 font-bold tracking-wider uppercase">
-              Driving School
-            </div>
-          </div>
+        <Link href="/" className="flex items-center">
+          <Image
+            src="/logo.png"
+            alt="Kanha Driving School"
+            width={180}
+            height={60}
+            priority
+          />
         </Link>
 
         {/* Desktop nav */}
@@ -65,15 +62,15 @@ export default function Navbar() {
           <a
             href={`tel:${siteConfig.phone}`}
             id="nav-phone-link"
-            className="hidden md:flex items-center gap-2 text-sm font-bold text-slate-800 hover:text-indigo-600 transition-colors"
+            className="hidden md:flex items-center gap-2 text-sm font-bold text-slate-800 hover:text-orange-500 transition-colors"
           >
-            <FaPhoneAlt className="text-indigo-600 text-xs animate-bounce" />
-            {siteConfig.phone}
+            <FaPhoneAlt className="text-orange-500 text-xs animate-bounce" />
+            {siteConfig.phone} / {siteConfig.phoneSecondary}
           </a>
           <Link
             href="/contact"
             id="nav-enroll-cta"
-            className="hidden md:inline-flex bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold px-6 py-3 rounded-full shadow-lg shadow-indigo-600/10 hover:shadow-indigo-600/25 transition-all hover:-translate-y-0.5"
+            className="hidden md:inline-flex bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold px-6 py-3 rounded-full shadow-lg shadow-orange-500/10 hover:shadow-orange-500/25 transition-all hover:-translate-y-0.5"
           >
             Enroll Now
           </Link>
@@ -117,13 +114,13 @@ export default function Navbar() {
                 id="nav-phone-link-mobile"
                 className="flex items-center gap-2.5 px-4 py-3 text-sm font-bold text-slate-800"
               >
-                <FaPhoneAlt className="text-indigo-600 text-sm" />
-                {siteConfig.phone}
+                <FaPhoneAlt className="text-orange-500 text-sm" />
+                {siteConfig.phone} / {siteConfig.phoneSecondary}
               </a>
               <Link
                 href="/contact"
                 id="nav-enroll-cta-mobile"
-                className="bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold py-3.5 rounded-2xl text-center shadow-lg shadow-indigo-600/15"
+                className="bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold py-3.5 rounded-2xl text-center shadow-lg shadow-orange-500/15"
               >
                 Enroll Now
               </Link>

@@ -2,15 +2,29 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-50: #f5f3ff;
-  --color-brand-100: #ede9fe;
-  --color-brand-200: #ddd6fe;
-  --color-brand-300: #c7d2fe;
-  --color-brand-400: #a5b4fc;
-  --color-brand-500: #4f46e5;
-  --color-brand-600: #4338ca;
-  --color-brand-700: #3730a3;
-  --color-brand-800: #1e1b4b;
+  --color-indigo-50: #f0f7ff;
+  --color-indigo-100: #e0effe;
+  --color-indigo-200: #bae0fd;
+  --color-indigo-300: #7cc7fc;
+  --color-indigo-400: #38a9f9;
+  --color-indigo-500: #093A6B; /* Primary Blue */
+  --color-indigo-600: #08325c;
+  --color-indigo-700: #06284a;
+  --color-indigo-800: #041c34;
+  --color-indigo-900: #020f1e;
+  --color-indigo-950: #010810;
+
+  --color-orange-50: #fff7ed;
+  --color-orange-100: #ffedd5;
+  --color-orange-200: #fed7aa;
+  --color-orange-300: #fdba74;
+  --color-orange-400: #fb923c;
+  --color-orange-500: #F07206; /* Accent Orange */
+  --color-orange-600: #d66100;
+  --color-orange-700: #b34e00;
+  --color-orange-800: #8c3b00;
+  --color-orange-900: #702f00;
+  --color-orange-950: #3d1400;
 
   --font-display: 'Playfair Display', Georgia, serif;
   --font-body: 'DM Sans', sans-serif;
@@ -29,10 +43,10 @@
 }
 
 :root {
-  --brand: #4f46e5;
-  --brand-dark: #3730a3;
-  --accent: #2563eb;
-  --accent-dark: #1d4ed8;
+  --brand: #093A6B;
+  --brand-dark: #08325c;
+  --accent: #F07206;
+  --accent-dark: #d66100;
 }
 
 html {
@@ -57,11 +71,11 @@ body {
   background: #f8fafc;
 }
 ::-webkit-scrollbar-thumb {
-  background: #4f46e5;
+  background: #093A6B;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #3730a3;
+  background: #F07206;
 }
 
 /* Smooth transitions */

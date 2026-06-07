@@ -2,9 +2,9 @@ import GallerySection from "@/components/sections/GallerySection";
 import CTABanner from "@/components/sections/CTABanner";
 
 export const metadata = {
-  title: "Photo Gallery | Kanha Driving School Jaipur",
+  title: "Photo Gallery | Kanha Driving School Sanganer Jaipur",
   description:
-    "Browse photos from Kanha Driving School — our training sessions, modern dual-control fleet, student milestones, and facility in Malviya Nagar, Jaipur.",
+    "Browse photos from Kanha Driving School — our training sessions, modern dual-control fleet, student milestones, and facility in Sanganer, Jaipur.",
 };
 
 function PageHero() {
@@ -12,7 +12,7 @@ function PageHero() {
     <div className="pt-28 pb-16 bg-slate-950 text-white text-center relative overflow-hidden">
       {/* Premium indigo pattern overlay */}
       <div className="absolute inset-0 opacity-15 animate-pulse"
-        style={{ backgroundImage: `radial-gradient(circle, #4f46e5 1px, transparent 1px)`, backgroundSize: "40px 40px" }}
+        style={{ backgroundImage: `radial-gradient(circle, #093A6B 1px, transparent 1px)`, backgroundSize: "40px 40px" }}
       />
       <div className="relative z-10 max-w-3xl mx-auto px-4">
         <div className="inline-flex items-center gap-2 text-indigo-400 font-bold text-sm uppercase tracking-wider mb-4">
